@@ -1,7 +1,7 @@
 {
   "identifier": "cloady-mcp",
   "name": "Cloady",
-  "version": "0.5.1",
+  "version": "0.18.0",
   "description": "Deploy and manage cloud apps, workspaces, deployments, environment variables, domains, volumes, and logs on Cloady.",
   "homepage": "https://cloady.com",
   "tools": [

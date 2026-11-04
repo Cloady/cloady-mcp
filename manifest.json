@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "cloady",
   "display_name": "Cloady",
-  "version": "0.5.1",
+  "version": "0.18.0",
   "description": "Deploy and manage Cloady apps, workspaces, environment variables, domains, volumes, and logs from AI assistants.",
   "author": {
     "name": "NeptoLab",
