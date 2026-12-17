@@ -1,7 +1,7 @@
 {
   "name": "cloady",
   "displayName": "Cloady",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Deploy and manage apps, databases, domains and workspaces on Cloady. With your permission, Claude can change or delete them, send support messages and pay for domains.",
   "author": {
     "name": "NeptoLab",

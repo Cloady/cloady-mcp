@@ -28,8 +28,9 @@ Cloady emails deploy results to workspace members according to their notificatio
 ## Costs and payments
 
 - **Payment setup**: cards are added only on cloady.com. With Full access, Claude can choose which of your saved cards pays, or remove one.
-- **Possible costs**: deploying or scaling applications beyond the free tier or a free trial, turning on managed backups, or moving a workspace to the paid plan raises its monthly price. Without a card on file, Cloady refuses these changes.
-- **Payments**: when a workspace's monthly price goes up, Cloady charges the card on file for the rest of the month right away, except for very small amounts, which wait for the renewal. Registering, renewing or transferring a domain charges the card at once. Claude can ask for a quote first. If your bank asks you to confirm a payment, place that order on cloady.com instead.
+- **Possible costs**: deploying or scaling applications beyond the free tier or a free trial, turning on managed backups, moving a workspace to the paid plan, registering, renewing or transferring a domain, turning on a domain's auto-renew, and requesting a dedicated sending IP all cost money. Without a card on file, Cloady refuses these changes.
+- **Your go-ahead**: nothing that costs money happens until you agree to the price. Cloady first changes nothing and tells Claude what the change costs, with a confirmation code. Claude asks you, and only if you agree sends the same request again with that code, which works for 30 minutes and only for that change at that price.
+- **Payments**: once you agree, a higher monthly price is charged to the card on file for the rest of the month right away, except for very small amounts, which wait for the renewal, and a domain is charged at once. If your bank asks you to confirm a payment, place that order on cloady.com instead.
 
 Claude can't add a card or top up your usage balance. Reading data, support and Cloady's AI are free, and so is the plugin.
 
