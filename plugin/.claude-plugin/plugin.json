@@ -1,7 +1,7 @@
 {
   "name": "cloady",
   "displayName": "Cloady",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Deploy and manage apps, databases, domains and workspaces on Cloady. With your permission, Claude can change or delete them, send support messages and pay for domains.",
   "author": {
     "name": "NeptoLab",
@@ -12,7 +12,7 @@
   "repository": "https://github.com/Cloady/cloady-mcp",
   "license": "MIT",
   "keywords": ["cloady", "cloud", "deployment", "hosting", "databases", "mcp"],
-  "icon": "./.claude-plugin/icon.png",
+  "icon": "./assets/logo.png",
   "documentationUrl": "https://cloady.com/docs/mcp",
   "supportUrl": "https://cloady.com/support",
   "privacyPolicyUrl": "https://cloady.com/privacy",
