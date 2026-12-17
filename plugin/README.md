@@ -1,36 +1,46 @@
 # Cloady for Claude
 
-Connect Claude to [Cloady](https://cloady.com) to deploy applications and databases, investigate deployment failures, inspect logs and metrics, and manage workspaces, domains, and storage. This plugin connects directly to Cloady's hosted MCP server over HTTPS. It does not install a local server, run shell hooks, or read local files automatically.
+Cloady is a cloud platform for deploying applications and databases. This plugin connects Claude to your Cloady account through Cloady's hosted connector, so Claude can look at your workspaces and, when you allow it, change them. The plugin contains only that connection. It adds no programs or scripts to your computer and reads none of your local files.
 
-## Connect your account
+## Signing in and access levels
 
-Enable the plugin and authenticate with Cloady when prompted. In Claude Code, open `/mcp`, select the Cloady plugin server, and follow the authentication flow. Sign in to your Cloady account and complete any required phone verification. Choose the narrowest scope that supports your task: read, deploy, or full. You do not need to paste an API token into this plugin.
+The first time Claude uses Cloady, you sign in to Cloady in your browser and choose one of three access levels:
 
-An account-level OAuth connection can access every workspace the account belongs to, subject to the selected scope and the user's role in each workspace. Use a separate account with limited workspace membership when you need isolation. Revoke the connection's token in **Cloady Account → API tokens** to stop future requests.
+- **Read-only**: view workspaces, applications, deploys, logs, metrics, domains, DNS records and billing status. Claude can still open support tickets and reply in them, accept or decline workspace invitations, change your notification preferences, and ask Cloady's AI questions.
+- **Deploy & manage**: everything above, plus deploying, rolling back, restarting, starting, stopping and scaling applications, changing their environment variables, deleting applications with their data, running commands and database queries inside applications, managing domains and DNS records, and registering new domains.
+- **Full access**: everything above, plus creating and deleting workspaces, transferring workspace ownership, changing single sign-on and GitHub connections, renewing and transferring domains, changing or revoking API tokens and AI keys, and changing account settings such as your name, password, saved cards and monthly usage limit.
 
-## Example requests
+Each action also needs your own role in that workspace. One connection reaches every workspace your account belongs to, so choose the lowest level that fits the task, and use a separate Cloady account to keep a workspace out of reach. Signing in creates an API token named after the app you connect. Revoking that token on cloady.com disconnects it.
 
-- "List my Cloady workspaces and show which applications are running."
-- "Check the latest deployment and build logs for my app. Explain why it failed."
-- "Show the available database templates and pricing before deploying anything."
-- "Check the DNS records for my application's custom domain."
+## What Claude can change, delete or send
 
-For changes, identify the intended workspace, application, environment, and region. Review the action and any resource charges before authorizing it. Write operations can deploy, restart, resize, change, or delete resources when your permissions allow them. Installing the plugin is free; hosted resources follow [Cloady pricing](https://cloady.com).
+At the level you choose, Claude can:
 
-## Data handling
+- **Publish and change deploys**: create applications, deploy new versions, roll back, restart and scale them, and switch an application's branch or repository.
+- **Delete**: applications with all their data, custom domains, DNS records, mailboxes and email aliases, environment variables, API tokens, AI keys and whole workspaces. It can also turn off email for a domain, discard uncommitted changes in a development application, and restore a backup over an application's current data. None of these can be undone.
+- **Change access and ownership**: transfer a workspace to another member, move applications between workspaces, revoke invitations, and change single sign-on, GitHub connections and API tokens.
+- **Run code**: run commands inside an application's running containers, run database queries that read, change or delete data, and use Git in development applications. No tool shows secret variable values or database passwords, but a command runs with everything its container can see.
+- **Send messages**: open support tickets and send messages in them. Cloady emails you a receipt for each new ticket. Cloady's AI answers tickets first and can read your account to do so.
+- **Use outside AI**: questions to Cloady's AI and model tries are sent to OpenAI or Anthropic. With Deploy & manage or Full access, Cloady's AI can also build and deploy an application you ask it for.
 
-The plugin sends tool names, arguments, and its OAuth access token to `https://cloady.com/api/mcp`. Depending on the requested operation, arguments and results can include account and workspace metadata, application configuration, source code, logs, metrics, database content, domains, and support messages. Only submit data you are authorized to share. Tool results are returned to Claude and handled by Anthropic under its policies. Operations involving a connected repository or another service may also contact that service.
+Cloady emails deploy results to workspace members according to their notification settings. Claude can't send workspace invitations or read secret values directly through this connector.
 
-The plugin has no separate analytics, storage service, or additional network endpoint. Cloady processes and retains service records according to its [Privacy Policy](https://cloady.com/privacy), including its retention and deletion section. Disconnecting or revoking access does not delete hosted applications, service records, backups, or copies already held by Claude. Contact **hello@cloady.com** for data deletion or support.
+## Costs and payments
 
-## Documentation and support
+- **Payment setup**: cards are added only on cloady.com. With Full access, Claude can choose which of your saved cards pays, or remove one.
+- **Possible costs**: deploying or scaling applications beyond the free tier or a free trial, turning on managed backups, or moving a workspace to the paid plan raises its monthly price. Without a card on file, Cloady refuses these changes.
+- **Payments**: when a workspace's monthly price goes up, Cloady charges the card on file for the rest of the month right away, except for very small amounts, which wait for the renewal. Registering, renewing or transferring a domain charges the card at once. Claude can ask for a quote first. If your bank asks you to confirm a payment, place that order on cloady.com instead.
+
+Claude can't add a card or top up your usage balance. Reading data, support and Cloady's AI are free, and so is the plugin.
+
+## Your data
+
+Requests go to Cloady, and results return to Claude. Results can include account and workspace details, application settings, environment variables (secret values stay hidden), source code from development applications, build and application logs, metrics, database contents, domain and email settings, and support conversations. Some requests reach other services on your behalf: GitHub, container registries, domain registries and DNS resolvers, Cloady's domain registrar, Stripe for payments, the email provider you copy mail from, and OpenAI or Anthropic for AI answers. Cloady keeps service records as its privacy policy describes. Disconnecting doesn't delete your applications, data or backups.
+
+## Links
 
 - [Cloady](https://cloady.com)
-- [MCP documentation](https://cloady.com/docs/mcp)
+- [Documentation](https://cloady.com/docs/mcp)
 - [Support](https://cloady.com/support)
-- [Terms of Service](https://cloady.com/terms)
-- [Source repository](https://github.com/Cloady/cloady-mcp)
-
-## Local validation
-
-From the repository root, run `claude plugin validate ./plugin`. To try the package locally, start Claude Code with `claude --plugin-dir ./plugin` and authenticate using `/mcp`. The plugin is licensed under MIT; Cloady's hosted service is governed by its Terms of Service.
+- [Privacy policy](https://cloady.com/privacy)
+- [Terms of service](https://cloady.com/terms)
