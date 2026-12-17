@@ -43,7 +43,7 @@ Create an API token in the dashboard under **Account → API tokens**.
 ### Claude Code
 
 ```sh
-claude mcp add cloady -e BEARER_TOKEN_CLOADY=cldy_… -- npx -y @cloady/mcp
+claude mcp add cloady -e BEARER_TOKEN_CLOADY=cldy_… -- npx -y @cloady/mcp@latest
 ```
 
 ### Claude Desktop / Cursor / any MCP client
@@ -53,7 +53,7 @@ claude mcp add cloady -e BEARER_TOKEN_CLOADY=cldy_… -- npx -y @cloady/mcp
   "mcpServers": {
     "cloady": {
       "command": "npx",
-      "args": ["-y", "@cloady/mcp"],
+      "args": ["-y", "@cloady/mcp@latest"],
       "env": { "BEARER_TOKEN_CLOADY": "cldy_…" }
     }
   }
@@ -74,7 +74,7 @@ Full reference at [cloady.com/docs](https://cloady.com/docs).
 
 ## Distribution
 
-This repository contains the source and build published as `@cloady/mcp@0.18.0` on npm, plus directory packaging. Run `npm install` and `npm start`. The Cursor plugin uses the pinned npm release. MCPB bundles include production dependencies.
+This repository contains the source and build published as `@cloady/mcp@0.18.0` on npm, plus directory packaging. Run `npm install` and `npm start`. The Cursor plugin runs the latest npm release. MCPB bundles include production dependencies.
 
 ## Privacy Policy
 

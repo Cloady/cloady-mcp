@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@cloady/mcp@0.18.0"
+        "@cloady/mcp@latest"
       ],
       "env": {
         "BEARER_TOKEN_CLOADY": "${BEARER_TOKEN_CLOADY}"
